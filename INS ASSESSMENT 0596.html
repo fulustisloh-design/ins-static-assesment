@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang=”en”>
+<head>
+    <meta charset=”UTF-8”>
+    <meta name=”viewport” content=”width=device-width, initial-scale=1.0”>
+    <!-- TASK 1: Meaningful title including your name -->
+    <title>Static Web Application - Fulus Tisloh Linus</title>
+    
+    <style>
+        /* TASK 1: Styled page heading centered using CSS and visually distinct */
+        body {
+            font-family: ‘Segoe UI’, Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #111;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 15px;
+        }
+
+        /* Style for Task 2 sections */
+        section {
+            margin-bottom: 35px;
+            padding: 15px;
+            background-color: #fcfcfc;
+            border-left: 4px solid #333;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #222;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+
+        /* TASK 2: Mailto button styling */
+        .mail-button {
+            display: inline-block;
+            padding: 12px 24px;
+            color: #fff;
+            background-color: #007fff; /* Default fallback color */
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: opacity 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .mail-button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TASK 1: Centered Heading -->
+    <h1>My New Static Web Application</h1>
+
+    <!-- TASK 2: Section 1 - Personal Introduction -->
+    <section>
+        <h2>About Me</h2>
+        <p><strong>Full Name:</strong> Fulus Tisloh Linus</p>
+        <p><strong>Department:</strong> Computer Science</p>
+        <p><strong>Matriculation Number:</strong> UJ/2024/NS/0596</p>
+        <p><strong>Level:</strong> 200L</p>
+    </section>
+
+    <!-- TASK 2: Section 2 - Project & Course Description -->
+    <section>
+        <h2>About This Page</h2>
+        <p>This static web page functions as a demonstration of fundamental front-end development principles. It brings together semantic HTML5 structures, customized CSS layout design, and programmatic DOM manipulation via JavaScript to dynamically alter UI elements based on unique user data identifiers.</p>
+    </section>
+
+    <!-- TASK 2: Section 3 - Contact Info with Mailto Button -->
+    <section>
+        <h2>Contact</h2>
+        <p>To crucially send me an email, click the button below and I will get back to you ASAP:</p>
+        <a href=”mailto:2024ns0596@unijos.edu.ng” class=”mail-button” id=”sendEmail”>Send Email</a>
+    </section>
+
+    <!-- TASK 3: JavaScript Script right before closing body tag -->
+    <script>
+        /* -------------------------------------------------------------
+           Matric-number -> button color hashing script.
+           Replace the matric value below with your actual matric number.
+           ------------------------------------------------------------- */
+        const matric = “UJ/2024/NS/0596”; 
+
+        /* CHANGE NOTHING BEYOND THIS LINE */
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) | 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toLowerCase();
+
+        // Map the hash to a hue value
+        const hue = Math.abs(hashString(normalised)) % 360;
+
+        // Build an HSL colour: fixed saturation (70%) and lightness (50%)
+        const buttonColour = `hsl(${hue}, 70%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById(”sendEmail”).style.backgroundColor = buttonColour;
+    </script>
+
+</body>
+</html>
